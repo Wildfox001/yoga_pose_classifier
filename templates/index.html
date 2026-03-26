@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga Pose Classifier</title>
+
+<style>
+    :root {
+        --bg-1: #e8f1ff;
+        --bg-2: #e8fff1;
+        --accent: #1d4ed8;
+        --accent-soft: #bfdbfe;
+        --highlight: #16a34a;
+        --danger: #dc2626;
+        --ink: #1f2937;
+        --muted: #4b5563;
+        --radius: 26px;
+        --shadow: 0 18px 40px rgba(29, 78, 216, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        color: var(--ink);
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 1120px;
+        margin: auto;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.9fr;
+        gap: 32px;
+        margin-bottom: 50px;
+        align-items: center;
+    }
+
+    .hero-text {
+        padding: 40px;
+        background: #ffffffcc;
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: var(--danger);
+        letter-spacing: 0.08em;
+        margin-bottom: 14px;
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: clamp(2.4rem, 4vw, 4rem);
+        line-height: 1.05;
+        margin-bottom: 18px;
+        font-weight: 800;
+        font-family: "Georgia", serif;
+    }
+
+    p { line-height: 1.65; color: var(--muted); }
+
+    .hero-side {
+        background: #ffffffdd;
+        padding: 34px;
+        border-radius: var(--radius);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .pose-circle {
+        width: 210px;
+        height: 210px;
+        border-radius: 50%;
+        border: 4px solid var(--accent-soft);
+        margin: auto;
+        display: grid;
+        place-items: center;
+        color: var(--highlight);
+        font-weight: bold;
+        letter-spacing: 0.15em;
+        font-size: 1.4rem;
+    }
+
+    .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 34px;
+    }
+
+    .card {
+        background: #ffffffcc;
+        backdrop-filter: blur(12px);
+        padding: 32px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    h2 {
+        font-size: 1.9rem;
+        margin-bottom: 14px;
+        font-family: "Georgia", serif;
+    }
+
+    .upload-zone {
+        border: 2px dashed var(--accent);
+        padding: 30px;
+        border-radius: var(--radius);
+        background: #f8fbff;
+        margin-top: 24px;
+    }
+
+    input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        margin-top: 14px;
+        border-radius: 14px;
+        border: 1px solid #ddd;
+    }
+
+    .button {
+        background: var(--accent);
+        color: #fff;
+        padding: 16px;
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 999px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+    .button:hover { background: #163ea7; }
+
+    .result-preview img {
+        width: 100%;
+        border-radius: var(--radius);
+        margin-top: 20px;
+    }
+
+    .status {
+        padding: 14px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+    }
+    .error { background: #fee2e2; color: var(--danger); }
+    .warning { background: #dcfce7; color: #166534; }
+
+    .prediction-display {
+        padding: 24px;
+        border-radius: var(--radius);
+        background: #eff6ff;
+        border-left: 6px solid var(--highlight);
+    }
+
+    .prediction-display p.pred {
+        font-size: 2.4rem;
+        font-family: Georgia, serif;
+        margin: 10px 0;
+        color: var(--accent);
+    }
+
+    @media (max-width: 840px) {
+        .hero { grid-template-columns: 1fr; }
+        .main-grid { grid-template-columns: 1fr; }
+        body { padding: 20px; }
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="eyebrow">Mindful Vision System</div>
+            <h1>Discover the pose with one simple upload.</h1>
+            <p>Upload a yoga image and the model will identify the posture with clarity and calm focus.</p>
+        </div>
+
+        <div class="hero-side">
+            <div class="pose-circle">POSE</div>
+            <p style="margin-top:20px;">
+                Clean, intentional design for fast, focused predictions.
+            </p>
+        </div>
+    </section>
+
+    <section class="main-grid">
+        <div class="card">
+            <h2>Upload Your Image</h2>
+            <p>Choose a clear photograph showing the full posture.</p>
+
+            <form method="post" enctype="multipart/form-data">
+                <div class="upload-zone">
+                    <strong>Select a yoga image</strong>
+                    <p>Supports JPG, PNG, and common formats.</p>
+                    <input type="file" name="image" accept="image/*" required>
+                </div>
+                <button class="button" type="submit">Analyze Pose</button>
+            </form>
+        </div>
+
+        <div class="card">
+
+            {% if error_message %}
+                <div class="status error">{{ error_message }}</div>
+            {% endif %}
+
+            {% if low_confidence %}
+                <div class="status warning">Low confidence. Prediction may be unreliable.</div>
+            {% endif %}
+
+            {% if prediction %}
+                <div class="prediction-display">
+                    <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.1em;">Predicted Pose</div>
+                    <p class="pred">{{ prediction }}</p>
+                </div>
+
+                {% if image_url %}
+                    <div class="result-preview">
+                        <img src="{{ image_url }}" alt="Uploaded yoga pose">
+                    </div>
+                {% endif %}
+
+            {% else %}
+                <p>No prediction yet. Upload an image to get started.</p>
+            {% endif %}
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>
